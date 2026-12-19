@@ -1,0 +1,41 @@
+
+{
+    "browsers": [
+    {"name": "Google Chrome", "winget_id": "Google.Chrome", "icon_url": "https://cdn.simpleicons.org/googlechrome"},
+    {"name": "Mozilla Firefox", "winget_id": "Mozilla.Firefox", "icon_url": "https://cdn.simpleicons.org/firefoxbrowser"},
+    {"name": "Brave", "winget_id": "Brave.Brave", "icon_url": "https://cdn.simpleicons.org/brave"},
+    {"name": "Opera", "winget_id": "Opera.Opera", "icon_url": "https://cdn.simpleicons.org/opera"},
+    {"name": "Vivaldi", "winget_id": "Vivaldi.Vivaldi", "icon_url": "https://cdn.simpleicons.org/vivaldi"}
+  ],
+  "gaming": [
+    {"name": "Steam", "winget_id": "Valve.Steam", "icon_url": "https://cdn.simpleicons.org/steam"},
+    {"name": "Discord", "winget_id": "Discord.Discord", "icon_url": "https://cdn.simpleicons.org/discord"},
+    {"name": "Epic Games", "winget_id": "EpicGames.EpicGamesLauncher", "icon_url": "https://cdn.simpleicons.org/epicgames"},
+    {"name": "Roblox", "winget_id": "pizzaboxer.Bloxstrap", "icon_url": "https://cdn.simpleicons.org/roblox"},
+    {"name": "GOG.Galaxy", "winget_id": "GOG.Galaxy", "icon_url": "https://cdn.simpleicons.org/gogdotcom"},
+    {"name": "Battle.net", "winget_id": "Blizzard.BattleNet", "icon_url": "https://cdn.simpleicons.org/battledotnet"},
+    {"name": "Origin", "winget_id": "ElectronicArts.Origin", "icon_url": "https://cdn.simpleicons.org/ea"}
+  ],
+  "developers": [
+    {"name": "Visual Studio Code", "winget_id": "Microsoft.VisualStudioCode", "icon_url": "https://raw.githubusercontent.com/microsoft/vscode/main/resources/win32/code.ico"},
+    {"name": "Git", "winget_id": "Git.Git", "icon_url": "https://cdn.simpleicons.org/git"},
+    {"name": "Python 3.14", "winget_id": "Python.Python.3.14", "icon_url": "https://cdn.simpleicons.org/python"},
+    {"name": "Node.js", "winget_id": "OpenJS.NodeJS.LTS", "icon_url": "https://cdn.simpleicons.org/nodedotjs"},
+    {"name": "Docker Desktop", "winget_id": "Docker.DockerDesktop", "icon_url": "https://cdn.simpleicons.org/docker"},
+    {"name": "Postman", "winget_id": "Postman.Postman", "icon_url": "https://cdn.simpleicons.org/postman"},
+    {"name": "Oracle VirtualBox", "winget_id": "Oracle.VirtualBox", "icon_url": "https://cdn.simpleicons.org/virtualbox"},
+    {"name": "rufus", "winget_id": "Rufus.Rufus", "icon_url": "https://raw.githubusercontent.com/pbatard/rufus/master/res/rufus.ico"}
+  ],
+  "utilities": [
+    {"name": "7-Zip", "winget_id": "7zip.7zip", "icon_url": "https://cdn.simpleicons.org/7zip"},
+    {"name": "PowerToys", "winget_id": "Microsoft.PowerToys", "icon_url": "https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/icons/PowerToys%20icon/ICO/PowerToys.ico"},
+    {"name": "Bitwarden", "winget_id": "Bitwarden.Bitwarden", "icon_url": "https://cdn.simpleicons.org/bitwarden"},
+    {"name": "VLC Media Player", "winget_id": "VideoLAN.VLC", "icon_url": "https://cdn.simpleicons.org/vlcmediaplayer"},
+    {"name": "Notepad++", "winget_id": "Notepad++.Notepad++", "icon_url": "https://cdn.simpleicons.org/notepadplusplus"},
+    {"name": "WinRAR", "winget_id": "RARLab.WinRAR", "icon_url": "https://www.rarlab.com/favicon.ico"}
+  ],
+  "link": [
+    {"name": "GitHub", "url": "https://github.com/micky1028", "icon_url": "https://cdn.simpleicons.org/github"},
+    {"name": "Discord", "url": "https://discord.com/users/1553279086326190094", "icon_url": "https://cdn.simpleicons.org/discord"}
+  ]
+}
