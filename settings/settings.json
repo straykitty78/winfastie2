@@ -1,0 +1,190 @@
+{
+    "pacman_packages": [
+        "git",
+        "neovim",
+        "base-devel",
+        "networkmanager",
+        "zsh",
+        "flatpak"
+    ],
+    "aur_packages": [
+        "paru"
+    ],
+    "categories": [
+        {
+            "key": "drivers",
+            "title": "GPU driver",
+            "selection": "single",
+            "packages": [
+                {"name": "nvidia-utils", "source": "pacman"},
+                {"name": "xf86-video-amdgpu", "source": "pacman"},
+                {"name": "xf86-video-nouveau", "source": "pacman"},
+                {"name": "xf86-video-intel", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "desktop_enviroments",
+            "title": "Desktop environment",
+            "selection": "single",
+            "packages": [
+                {
+                    "name": "plasma",
+                    "source": "pacman",
+                    "systemd": {"packages": ["sddm"], "service": "sddm.service"}
+                },
+                {
+                    "name": "gnome",
+                    "source": "pacman",
+                    "systemd": {"packages": ["gdm"], "service": "gdm.service"}
+                },
+                {
+                    "name": "cinnamon",
+                    "source": "pacman",
+                    "systemd": {
+                        "packages": ["lightdm", "lightdm-gtk-greeter"],
+                        "service": "lightdm.service"
+                    }
+                },
+                {
+                    "name": "xfce",
+                    "source": "pacman",
+                    "systemd": {
+                        "packages": ["lightdm", "lightdm-gtk-greeter"],
+                        "service": "lightdm.service"
+                    }
+                },
+                {
+                    "name": "lxqt",
+                    "source": "pacman",
+                    "systemd": {"packages": ["sddm"], "service": "sddm.service"}
+                },
+                {
+                    "name": "mate",
+                    "source": "pacman",
+                    "systemd": {
+                        "packages": ["lightdm", "lightdm-gtk-greeter"],
+                        "service": "lightdm.service"
+                    }
+                },
+                {
+                    "name": "budgie",
+                    "source": "pacman",
+                    "systemd": {
+                        "packages": ["lightdm", "lightdm-gtk-greeter"],
+                        "service": "lightdm.service"
+                    }
+                },
+                {
+                    "name": "hyprland",
+                    "source": "pacman",
+                    "systemd": {"packages": ["sddm"], "service": "sddm.service"}
+                },
+                {
+                    "name": "hyprland-meta-git",
+                    "source": "aur",
+                    "systemd": {"packages": ["sddm"], "service": "sddm.service"}
+                },
+                {"name": "noctalia", "source": "aur"}
+            ]
+        },
+        {
+            "key": "text_editors",
+            "title": "Text editors",
+            "selection": "single",
+            "packages": [
+                {"name": "neovim", "source": "pacman"},
+                {"name": "emacs", "source": "pacman"},
+                {"name": "micro", "source": "pacman"},
+                {"name": "nano", "source": "pacman"}
+            ]
+
+        },
+        {
+            "key": "game launchers",
+            "title": "Game launchers",
+            "selection": "multiple",
+            "packages": [
+                {
+                    "name": "com.valvesoftware.Steam",
+                    "label": "Steam",
+                    "source": "flatpak"
+                },
+                {"name": "lutris", "source": "pacman"},
+                {"name": "heroic-games-launcher-bin", "source": "aur"},
+                {"name": "itch-io", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "browsers",
+            "title": "Web browser",
+            "selection": "single",
+            "packages": [
+                {"name": "brave-bin", "source": "aur"},
+                {"name": "firefox", "source": "pacman"},
+                {"name": "vivaldi", "source": "pacman"},
+                {"name": "chromium", "source": "pacman"},
+                {"name": "opera", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "shells",
+            "title": "Shells",
+            "selection": "multiple",
+            "packages": [
+                {"name": "zsh", "source": "pacman"},
+                {"name": "fish", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "programming_languages",
+            "title": "Programming languages",
+            "selection": "multiple",
+            "packages": [
+                {"name": "python", "source": "pacman"},
+                {"name": "nodejs", "source": "pacman"},
+                {"name": "go", "source": "pacman"},
+                {"name": "rust", "source": "pacman"},
+                {"name": "java-openjdk", "source": "pacman"},
+                {"name": "php", "source": "pacman"},
+                {"name": "ruby", "source": "pacman"},
+                {"name": "c++", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "office",
+            "title": "Office",
+            "selection": "multiple",
+            "packages": [
+                {"name": "libreoffice-fresh", "source": "pacman"},
+                {"name": "onlyoffice-bin", "source": "aur"}
+            ]
+        },
+        {
+            "key": "multimedia",
+            "title": "Multimedia",
+            "selection": "multiple",
+            "packages": [
+                {"name": "vlc", "source": "pacman"},
+                {"name": "obs-studio", "source": "pacman"},
+                {"name": "audacity", "source": "pacman"},
+                {"name": "gimp", "source": "pacman"}
+            ]
+        },
+        {
+            "key": "system_utilities",
+            "title": "System utilities",
+            "selection": "multiple",
+            "packages": [
+                {"name": "btop", "source": "pacman"},
+                {"name": "fastfetch", "source": "pacman"},
+                {"name": "htop", "source": "pacman"},
+                {"name": "ufw", "source": "pacman"},
+                {"name": "timeshift", "source": "pacman"}
+            ]
+        }
+    ],
+    "dotfiles": [],
+    "services": [
+        "NetworkManager"
+    ]
+}
