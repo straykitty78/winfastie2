@@ -19,6 +19,7 @@ const ICON_SLOT_SIZE: f32 = 40.0;
 enum Page {
     Hardware,
     Apps,
+    Debloat,
     Links,
 }
 
@@ -32,6 +33,7 @@ pub struct WinfastieApp {
     install_queue: VecDeque<AppEntry>,
     page: Page,
     category_index: usize,
+    debloat_acknowledged: bool,
     last_refresh: Instant,
     install_job: Option<InstallJob>,
     output: VecDeque<String>,
@@ -51,6 +53,7 @@ impl WinfastieApp {
             install_queue: VecDeque::new(),
             page: Page::Hardware,
             category_index: 0,
+            debloat_acknowledged: false,
             last_refresh: Instant::now(),
             install_job: None,
             output: VecDeque::new(),
@@ -253,6 +256,48 @@ impl WinfastieApp {
                 ui.ctx().open_url(egui::OpenUrl::new_tab(&link.url));
             }
         }
+    }
+
+    fn draw_debloat(&mut self, ui: &mut egui::Ui) {
+        let vertical_space = (ui.available_height() - 440.0).max(0.0) / 2.0;
+        ui.add_space(vertical_space);
+
+        ui.vertical_centered(|ui| {
+            ui.heading(egui::RichText::new("Debloat Windows").size(30.0));
+            ui.add_space(12.0);
+            ui.label("Launch the optional Win11Debloat customization tool.");
+            ui.hyperlink_to(
+                "Review the tool and its source",
+                "https://debloat.raphi.re/",
+            );
+            ui.add_space(12.0);
+            ui.colored_label(
+                egui::Color32::YELLOW,
+                "This downloads and runs a PowerShell script from the internet with your user privileges. Review it before continuing.",
+            );
+            ui.add_space(12.0);
+            ui.checkbox(
+                &mut self.debloat_acknowledged,
+                "I understand and want to launch Win11Debloat.",
+            );
+            ui.add_space(18.0);
+
+            let button_width = ui.available_width().min(640.0);
+            if ui
+                .add_enabled(
+                    self.debloat_acknowledged,
+                    egui::Button::new(egui::RichText::new("Launch Win11Debloat").size(28.0))
+                        .min_size(egui::vec2(button_width, 190.0)),
+                )
+                .clicked()
+            {
+                self.debloat_acknowledged = false;
+                match crate::modules::debloat::launch() {
+                    Ok(()) => self.status = "Launched Win11Debloat".to_string(),
+                    Err(error) => self.status = format!("Could not launch Win11Debloat: {error}"),
+                }
+            }
+        });
     }
 
     fn draw_apps(&mut self, ui: &mut egui::Ui) {
@@ -487,7 +532,7 @@ impl WinfastieApp {
 }
 
 impl eframe::App for WinfastieApp {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         // Poll non-blocking work on each GUI update.
         self.poll_installation();
 
@@ -496,23 +541,25 @@ impl eframe::App for WinfastieApp {
             self.refresh_hardware();
         }
 
-        egui::Panel::top("navigation").show(ui, |ui| {
+        egui::TopBottomPanel::top("navigation").show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.heading("Winfastie");
                 ui.separator();
                 ui.selectable_value(&mut self.page, Page::Hardware, "Hardware");
                 ui.selectable_value(&mut self.page, Page::Apps, "App");
+                ui.selectable_value(&mut self.page, Page::Debloat, "Debloat Windows");
                 ui.selectable_value(&mut self.page, Page::Links, "Links");
             });
         });
 
-        egui::CentralPanel::default().show(ui, |ui| match self.page {
+        egui::CentralPanel::default().show(ctx, |ui| match self.page {
             Page::Hardware => self.draw_hardware(ui),
             Page::Apps => self.draw_apps(ui),
+            Page::Debloat => self.draw_debloat(ui),
             Page::Links => self.draw_links(ui),
         });
 
-        egui::Panel::bottom("status").show(ui, |ui| {
+        egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
             ui.label(&self.status);
         });
 
@@ -523,7 +570,7 @@ impl eframe::App for WinfastieApp {
         } else {
             refresh_interval.saturating_sub(self.last_refresh.elapsed())
         };
-        ui.ctx().request_repaint_after(repaint_after);
+        ctx.request_repaint_after(repaint_after);
     }
 }
 
