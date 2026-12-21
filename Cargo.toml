@@ -1,0 +1,12 @@
+[package]
+name = "winfastie"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.33"
+egui_extras = { version = "0.33", features = ["all_loaders"] }
+image = { version = "0.25", features = ["ico"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.37"
