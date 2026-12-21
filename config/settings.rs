@@ -425,10 +425,9 @@ mod tests {
                 .filter(|link| link.name != "Custom profile")
                 .all(|link| !link.icon_url.is_empty())
         );
-        assert!(eframe::egui::load::has_extension(
-            &settings.categories[0].apps[1].icon_url,
-            "svg"
-        ));
+        assert!(settings.categories[0].apps[1]
+            .icon_url
+            .ends_with("filename=icon.svg"));
     }
 
     #[test]
